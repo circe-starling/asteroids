@@ -19,17 +19,17 @@ def main():
 
     while True:
         log_state()
-        
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-        
+ 
         screen.fill("black")
+        player.update(dt)
         player.draw(screen)
         pygame.display.flip()
 
-        gameclock.tick(60)
-        dt = gameclock.tick() / 1000
+        dt = gameclock.tick(60) / 1000
 
 
 
